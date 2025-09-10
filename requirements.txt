@@ -1,0 +1,8 @@
+torch
+transformers
+datasets
+scikit-learn
+pandas
+numpy
+flask
+flask-cors

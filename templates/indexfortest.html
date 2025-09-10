@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>BERT Review Sentiment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; background:#f6f7fb; margin:0; }
+    .wrap { max-width: 860px; margin: 40px auto; background:#fff; padding:24px; border-radius:16px; box-shadow: 0 10px 30px rgba(0,0,0,.07);}
+    h1 { margin-top:0; font-size: 24px; }
+    textarea, input[type=file] { width:100%; padding:12px; font-size:16px; border-radius:12px; border:1px solid #ddd; }
+    textarea { height:120px; }
+    button { margin-top:12px; padding:10px 18px; border:none; background:#1f6feb; color:#fff; border-radius:12px; font-weight:600; cursor:pointer; }
+    .result { margin-top:20px; padding:12px; border-radius:12px; background:#f0f6ff; }
+    .probs { margin-top:10px; display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; }
+    .prob { padding:10px; border-radius:10px; background:#f9fafb; border:1px solid #eee; text-align:center; }
+    .label { font-weight:700; }
+
+    /* Tabs */
+    .tabs { display:flex; gap:12px; margin-bottom:20px; }
+    .tab { padding:10px 20px; border-radius:10px; background:#eee; cursor:pointer; font-weight:600; }
+    .tab.active { background:#1f6feb; color:white; }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+
+
+    .bgwropper{
+      display:flex;
+      width:100%;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      padding:50px;
+      background: url("{{ url_for('static', filename='image/bg_main.jpg') }}") no-repeat center center;
+      background-size: cover;
+    }
+    .bgwropper .byteLogoCl {
+    width: 200px;
+    margin: 20px auto 40px;
+    text-align: center;
+    display: block;
+}
+.headingH1 {
+    margin-top: 0;
+    font-size: 24px;
+    line-height: 38px;
+    font-weight: 600;
+}
+ .bgwropper .tab.active {
+    background: #7839ff;
+    color: white;
+}
+ .bgwropper .tab {
+    padding: 10px 20px;
+    border-radius: 31px;
+    background: #38108d;
+    cursor: pointer;
+    font-weight: 500;
+    color: #fff;
+}
+ .bgwropper button {
+    margin-top: 12px;
+    padding: 10px 26px;
+    border: none;
+    background: #141415;
+    color: #fff;
+    border-radius: 32px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.bgwropper .result {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #7839ff14;
+}
+  </style>
+</head>
+<body>
+  <div class="bgwropper">
+    <div class="wrap">
+     <img src="{{ url_for('static', filename='image/bytecipherlogo.png') }}" alt="Project Image" class="byteLogoCl" />
+
+      <h1 class="headingH1">🧠 Customer Review Analysis (Positive / Neutral / Negative)</h1>
+
+      <!-- Mode Selection Tabs -->
+      <div class="tabs">
+        <div class="tab {% if mode=='text' %}active{% endif %}" data-target="text-mode">✍️ Single Text</div>
+        <div class="tab {% if mode=='csv' %}active{% endif %}" data-target="csv-mode">📂 CSV Upload</div>
+      </div>
+
+      <!-- Text Input Mode -->
+      <div id="text-mode" class="tab-content {% if mode=='text' %}active{% endif %}">
+        <form method="POST">
+          <textarea name="review" placeholder="Paste an Amazon/TripAdvisor review...">{{ text or "" }}</textarea>
+          <br />
+          <button type="submit">Analyze</button>
+        </form>
+
+        {% if sentiment and mode=='text' %}
+        <div class="result">
+          <div><strong>Predicted Sentiment:</strong> {{ sentiment|capitalize }}</div>
+          {% if probs %}
+          <div class="probs">
+            {% for k,v in probs.items() %}
+            <div class="prob">
+              <div class="label">{{ k|capitalize }}</div>
+              <div>{{ v }}</div>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- CSV Upload Mode -->
+      <div id="csv-mode" class="tab-content {% if mode=='csv' %}active{% endif %}">
+        <form method="POST" enctype="multipart/form-data">
+          <input type="file" name="file" accept=".csv" required />
+          <button type="submit">Upload & Analyze</button>
+        </form>
+
+        {% if percentages and mode=='csv' %}
+        <div class="result">
+          <h3>Sentiment Distribution</h3>
+          <div class="probs">
+            {% for k,v in percentages.items() %}
+            <div class="prob">
+              <div class="label">{{ k|capitalize }}</div>
+              <div>{{ v }}%</div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching logic
+    const tabs = document.querySelectorAll('.tab');
+    const contents = document.querySelectorAll('.tab-content');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        contents.forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
