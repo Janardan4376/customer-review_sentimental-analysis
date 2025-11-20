@@ -1,0 +1,57 @@
+{
+  "best_global_step": 1153,
+  "best_metric": 0.8751219512195122,
+  "best_model_checkpoint": "./sentiment_model/checkpoint-1153",
+  "epoch": 1.0,
+  "eval_steps": 500,
+  "global_step": 1153,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 0.4336513443191674,
+      "grad_norm": 11.432376861572266,
+      "learning_rate": 1.7114773055796473e-05,
+      "loss": 0.4876,
+      "step": 500
+    },
+    {
+      "epoch": 0.8673026886383348,
+      "grad_norm": 6.370065212249756,
+      "learning_rate": 1.422376409366869e-05,
+      "loss": 0.381,
+      "step": 1000
+    },
+    {
+      "epoch": 1.0,
+      "eval_accuracy": 0.8751219512195122,
+      "eval_loss": 0.3331981301307678,
+      "eval_runtime": 25.2824,
+      "eval_samples_per_second": 81.084,
+      "eval_steps_per_second": 5.102,
+      "step": 1153
+    }
+  ],
+  "logging_steps": 500,
+  "max_steps": 3459,
+  "num_input_tokens_seen": 0,
+  "num_train_epochs": 3,
+  "save_steps": 500,
+  "stateful_callbacks": {
+    "TrainerControl": {
+      "args": {
+        "should_epoch_stop": false,
+        "should_evaluate": false,
+        "should_log": false,
+        "should_save": true,
+        "should_training_stop": false
+      },
+      "attributes": {}
+    }
+  },
+  "total_flos": 2426037268161024.0,
+  "train_batch_size": 16,
+  "trial_name": null,
+  "trial_params": null
+}
